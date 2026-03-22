@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <h3>Button click count</h3>
+    <button onclick="clickme()">count</button>
+    <p id="result">count:0</p>
+    <script>
+        let count=0;
+        
+        function clickme(){
+            count++;
+document.getElementById("result").innerHTML="count:" + count;
+        }
+    </script>
+    <h3>Change Background Color</h3>
+
+<button onclick="changeColor()">Change Color</button>
+
+<p id="color" style="background-color: lightgray; padding:20px;">
+    This is a box
+</p>
+
+<script>
+function changeColor() {
+    document.getElementById("color").style.backgroundColor = "lightgreen";
+}
+</script>
+<h3>alert message</h3>
+<button onclick="mge()">click</button>
+<!-- <p id="rr">Hai</p> -->
+<script>
+    function mge(){
+        // document.getElementById("rr").innerHTML;
+        alert("The message show");
+    }
+</script>
+<h3>Dobule click</h3>
+<p ondblclick="nn(this)">Doubleclick</p>
+<script>
+    function nn(element){
+         element.innerHTML = "Text Changed!";
+    }
+</script>
+<h3>Mouse Hover Effect</h3>
+
+<p id="box" 
+   onmouseover="changeStyle()" 
+   onmouseout="resetStyle()">
+   Hover over me
+</p>
+
+<script>
+function changeStyle() {
+    let el = document.getElementById("box");
+    el.style.backgroundColor = "lightblue";
+    el.style.color = "white";
+}
+
+function resetStyle() {
+    let el = document.getElementById("box");
+    el.style.backgroundColor = "lightgray";
+    el.style.color = "black";
+}
+</script>
+<h3>Character Counter</h3>
+
+<textarea id="text" oninput="countChar()" maxlength="100"></textarea>
+
+<p id="count">0 / 100</p>
+
+<script>
+function countChar() {
+    let text = document.getElementById("text").value;
+    let length = text.length;
+
+    document.getElementById("count").innerHTML = length + " / 100";
+}
+</script>
+<h3>Live Text Preview</h3>
+
+<input type="text" id="inputBox" oninput="showText()">
+
+<p id="output"></p>
+
+<script>
+function showText() {
+    let text = document.getElementById("inputBox").value;
+    document.getElementById("output").innerHTML = text;
+}
+</script>
+<h3>Keypress Event Detector</h3>
+
+<input type="text" id="box" onkeydown="showKey(event)" placeholder="Press any key">
+
+<p id="output1"></p>
+
+<script>
+function showKey(e) {
+    document.getElementById("output1").innerHTML =
+        "You pressed: " + e.key;
+}
+</script>
+<h3>Show Current Date</h3>
+
+<button onclick="showDate()">Click Me</button>
+
+<p id="date"></p>
+
+<script>
+function showDate() {
+    let today = new Date();
+    document.getElementById("date").innerHTML = today;
+}
+</script>
+<h3>Toggle Text Visibility</h3>
+
+<button onclick="toggleText()">Toggle</button>
+
+<p id="te">This is visible text</p>
+
+<script>
+function toggleText() {
+    let ele = document.getElementById("te");
+
+    if (ele.style.display === "none") {
+        ele.style.display = "block";
+    } else {
+        ele.style.display = "none";
+    }
+}
+</script>
+</body>
+</html>

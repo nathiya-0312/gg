@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h3>Image Zoom</h3>
+
+<div style="width:300px; overflow:hidden;">
+    <img id="img" src="ana.jfif" width="100%">
+</div>
+
+<script>
+let img = document.getElementById("img");
+img.onmouseover = function() {
+    img.style.transform = "scale(1.2)";
+    img.style.transition = "0.3s";
+}
+img.onmouseout = function() {
+    img.style.transform = "scale(1)";
+}
+</script>
+<h3>Drag and Move Box</h3>
+
+<div id="box"></div>
+
+<style>
+#box {
+    width: 100px;
+    height: 100px;
+    background-color: blue;
+    position: absolute; /* important */
+    top: 100px;
+    left: 100px;
+    cursor: grab;
+}
+</style>
+
+<script>
+let box = document.getElementById("box");
+
+let isDragging = false;
+let offsetX, offsetY;
+
+box.addEventListener("mousedown", function(e) {
+    isDragging = true;
+    offsetX = e.clientX - box.offsetLeft;
+    offsetY = e.clientY - box.offsetTop;
+    box.style.cursor = "grabbing";
+});
+
+document.addEventListener("mousemove", function(e) {
+    if (isDragging) {
+        box.style.left = (e.clientX - offsetX) + "px";
+        box.style.top = (e.clientY - offsetY) + "px";
+    }
+});
+
+document.addEventListener("mouseup", function() {
+    isDragging = false;
+    box.style.cursor = "grab";
+});
+</script>
+<div id="box1" style="height:200px; border:1px solid black;">
+    Move inside this box
+</div>
+
+<p id="pos"></p>
+
+<script>
+let box1 = document.getElementById("box");
+
+box.addEventListener("mousemove", function(e) {
+    document.getElementById("pos").innerHTML =
+        "X: " + e.offsetX + " , Y: " + e.offsetY;
+});
+</script>
+<h3>Right Click to Change Color</h3>
+
+<div id="box2" style="width:150px; height:150px; background:lightgray;"></div>
+
+<script>
+let box2 = document.getElementById("box2");
+
+box2.addEventListener("contextmenu", function(e) {
+    e.preventDefault(); // stop default right-click menu
+    box2.style.backgroundColor = "lightgreen";
+});
+</script>
+<h3>Tooltip using JavaScript</h3>
+
+<button id="btn">Hover me</button>
+
+<div id="tooltip" style="
+    position:absolute;
+    background:black;
+    color:white;
+    padding:5px 10px;
+    border-radius:5px;
+    display:none;
+    font-size:12px;">
+    This is a tooltip
+</div>
+
+<script>
+let btn = document.getElementById("btn");
+let tooltip = document.getElementById("tooltip");
+
+btn.addEventListener("mouseover", function(e) {
+    tooltip.style.display = "block";
+});
+
+btn.addEventListener("mousemove", function(e) {
+    tooltip.style.left = e.pageX + 10 + "px";
+    tooltip.style.top = e.pageY + 10 + "px";
+});
+
+btn.addEventListener("mouseout", function() {
+    tooltip.style.display = "none";
+});
+</script>
+<h3>click ripple effect</h3>
+<button class="btns">Click Me</button>
+
+<style>
+.btns {
+    position: relative;
+    overflow: hidden;
+    padding: 15px 30px;
+    background: blue;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+.ripple {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.6);
+    transform: scale(0);
+    animation: ripple 0.5s linear;
+}
+
+@keyframes ripple {
+    to {
+        transform: scale(4);
+        opacity: 0;
+    }
+}
+</style>
+
+<script>
+let btns = document.querySelector(".btns");
+
+btns.addEventListener("click", function(e) {
+    let circle = document.createElement("span");
+    circle.classList.add("ripple");
+
+    let x = e.offsetX;
+    let y = e.offsetY;
+
+    circle.style.left = x + "px";
+    circle.style.top = y + "px";
+    circle.style.width = circle.style.height = "20px";
+
+    btns.appendChild(circle);
+
+    setTimeout(() => {
+        circle.remove();
+    }, 500);
+});
+</script>
+<h3>Draw with Mouse</h3>
+
+<canvas id="canvas" width="500" height="300" 
+        style="border:1px solid black;"></canvas>
+
+<script>
+let canvas = document.getElementById("canvas");
+let ctx = canvas.getContext("2d");
+
+let drawing = false;
+
+// Start drawing
+canvas.addEventListener("mousedown", function(e) {
+    drawing = true;
+    ctx.beginPath();
+    ctx.moveTo(e.offsetX, e.offsetY);
+});
+
+// Draw
+canvas.addEventListener("mousemove", function(e) {
+    if (drawing) {
+        ctx.lineTo(e.offsetX, e.offsetY);
+        ctx.stroke();
+    }
+});
+
+// Stop drawing
+canvas.addEventListener("mouseup", function() {
+    drawing = false;
+});
+
+// Optional: stop when mouse leaves canvas
+canvas.addEventListener("mouseleave", function() {
+    drawing = false;
+});
+</script>
+<h3>Image Gallery Hover Preview</h3>
+
+<!-- Big Preview -->
+<img id="preview" src="pet3.png" width="300">
+
+<br><br>
+
+<!-- Thumbnails -->
+<img src="rr.png" 
+     onmouseover="show(this)">
+     
+
+
+<script>
+function show(img) {
+    document.getElementById("preview").src = img.src;
+}
+</script>
+<div id="box4">
+    <div id="handle"></div>
+</div>
+
+<style>
+#box4 {
+    width: 200px;
+    height: 150px;
+    background: lightgreen;
+    position: relative;
+}
+
+#handle {
+    width: 15px;
+    height: 15px;
+    background: black;
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    cursor: se-resize;
+}
+</style>
+
+<script>
+let box4 = document.getElementById("box4");
+let handle = document.getElementById("handle");
+
+let resizing = false;
+
+handle.addEventListener("mousedown", function() {
+    resizing = true;
+});
+
+document.addEventListener("mousemove", function(e) {
+    if (resizing) {
+        box4.style.width = e.clientX - box4.offsetLeft + "px";
+        box4.style.height = e.clientY - box4.offsetTop + "px";
+    }
+});
+
+document.addEventListener("mouseup", function() {
+    resizing = false;
+});
+</script>
+<h3>Custom Context Menu</h3>
+
+<div id="box5" style="width:200px; height:150px; background:lightgray;">
+    Right-click here
+</div>
+
+<ul id="menu" style="
+    position:absolute;
+    display:none;
+    background:white;
+    border:1px solid black;
+    list-style:none;
+    padding:10px;
+">
+    <li onclick="alert('Edit')">Edit</li>
+    <li onclick="alert('Delete')">Delete</li>
+</ul>
+
+<script>
+let box5 = document.getElementById("box5");
+let menu = document.getElementById("menu");
+
+// Right-click
+box5.addEventListener("contextmenu", function(e) {
+    e.preventDefault(); // stop default menu
+
+    menu.style.display = "block";
+    menu.style.left = e.pageX + "px";
+    menu.style.top = e.pageY + "px";
+});
+
+// Click anywhere → hide menu
+document.addEventListener("click", function() {
+    menu.style.display = "none";
+});
+</script>
+</body>
+</html>
